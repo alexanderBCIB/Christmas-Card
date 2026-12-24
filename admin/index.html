@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Card admin</h1>
+      <p class="sub">Photos on the card and replies from your guests.</p>
+    </div>
+    <a class="view" href="/" target="_blank" rel="noopener">Open the card ↗</a>
+  </header>
+
+  <main>
+    <section aria-labelledby="photos-title">
+      <h2 id="photos-title">Photos</h2>
+      <p class="hint">JPEG, PNG, GIF, WebP or AVIF. Up to 8 MB per image, up to 12 images at a time. Photos appear in the card gallery in the order you upload them.</p>
+      <form id="upload-form">
+        <input id="files" type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" multiple required>
+        <button type="submit">Upload</button>
+      </form>
+      <p id="upload-status" class="status" role="status" aria-live="polite"></p>
+      <p id="photos-empty" class="empty" hidden>No photos yet.</p>
+      <div id="photo-grid" class="grid"></div>
+    </section>
+
+    <section aria-labelledby="replies-title">
+      <div class="row">
+        <h2 id="replies-title">Replies <span id="reply-count" class="count"></span></h2>
+        <button id="refresh-replies" type="button" class="ghost">Refresh</button>
+      </div>
+      <p id="replies-status" class="status" role="status" aria-live="polite"></p>
+      <p id="replies-empty" class="empty" hidden>No replies yet.</p>
+      <ul id="replies" class="replies"></ul>
+    </section>
+  </main>
+
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>

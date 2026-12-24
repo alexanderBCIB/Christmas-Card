@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merry Christmas 2026 · from Clara, Xander and Iris</title>
+  <meta name="description" content="A Christmas and New Year card from Clara, Xander and Iris.">
+  <meta name="theme-color" content="#0b1a33">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="village" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="santa-sky" aria-hidden="true">
+    <div class="santa">
+      <span class="trail">✦ ·</span>
+      <span class="team">🛷🎅 🦌🦌🦌</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="card" aria-label="Christmas card">
+      <div class="bauble bauble-left" aria-hidden="true"></div>
+      <div class="bauble bauble-right" aria-hidden="true"></div>
+      <img class="holly reveal" src="/images/holly.jpg" alt="" width="96" height="96" style="--d:.05s">
+      <p class="year reveal" style="--d:.15s">2026</p>
+      <h1 class="script reveal" style="--d:.4s">Merry Christmas</h1>
+      <p class="and reveal" style="--d:.85s">and Happy New Year</p>
+      <p class="from reveal" style="--d:1.25s">from <span>Clara, Xander and Iris!</span></p>
+    </section>
+
+    <section class="gallery reveal" id="gallery" style="--d:1.6s" aria-label="Photos" hidden>
+      <div class="frame">
+        <div class="slides" id="slides"></div>
+        <button type="button" class="nav prev" aria-label="Previous photo">‹</button>
+        <button type="button" class="nav next" aria-label="Next photo">›</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <section class="reply reveal" style="--d:1.85s" aria-labelledby="reply-title">
+      <h2 id="reply-title">Send us a note</h2>
+      <p class="reply-intro">We would love to hear from you.</p>
+
+      <form id="reply-form" novalidate>
+        <div class="field">
+          <label for="reply-name">Your name</label>
+          <input id="reply-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Sam" required>
+        </div>
+
+        <div class="field">
+          <label for="reply-message">Your message</label>
+          <textarea id="reply-message" name="message" rows="3" maxlength="500" placeholder="Write a short note…" required></textarea>
+          <div class="counter"><span id="msg-count">0</span> / 500</div>
+        </div>
+
+        <div class="field">
+          <span class="label" id="emoji-label">Add an emoji <em>(optional)</em></span>
+          <div class="emoji-row" role="group" aria-labelledby="emoji-label">
+            <button type="button" class="emoji" data-emoji="🎄" aria-pressed="false" aria-label="Christmas tree">🎄</button>
+            <button type="button" class="emoji" data-emoji="🎅" aria-pressed="false" aria-label="Santa">🎅</button>
+            <button type="button" class="emoji" data-emoji="❄️" aria-pressed="false" aria-label="Snowflake">❄️</button>
+            <button type="button" class="emoji" data-emoji="⛄" aria-pressed="false" aria-label="Snowman">⛄</button>
+            <button type="button" class="emoji" data-emoji="⭐" aria-pressed="false" aria-label="Star">⭐</button>
+            <button type="button" class="emoji" data-emoji="🎁" aria-pressed="false" aria-label="Gift">🎁</button>
+            <button type="button" class="emoji" data-emoji="🥂" aria-pressed="false" aria-label="Cheers">🥂</button>
+            <button type="button" class="emoji" data-emoji="❤️" aria-pressed="false" aria-label="Heart">❤️</button>
+            <button type="button" class="emoji" data-emoji="✨" aria-pressed="false" aria-label="Sparkles">✨</button>
+            <button type="button" class="emoji" data-emoji="🕊️" aria-pressed="false" aria-label="Dove">🕊️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="send">Send reply</button>
+        <p id="reply-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="thanks" class="thanks" role="status" aria-live="polite" hidden>
+        <div class="thanks-mark" aria-hidden="true">🎄</div>
+        <p class="thanks-title">Thank you, <span class="thanks-name"></span>!</p>
+        <p class="thanks-text">We got your note. Merry Christmas and a happy New Year!</p>
+        <p class="thanks-sign">— Clara, Xander and Iris</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>With love · Christmas 2026</p>
+    </footer>
+  </main>
+
+  <script src="card.js" defer></script>
+</body>
+</html>
