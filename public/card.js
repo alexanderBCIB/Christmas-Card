@@ -112,6 +112,113 @@
   })();
 
   // ---------------------------------------------------------------------
+  // Gold sparkle trail behind Santa
+  // ---------------------------------------------------------------------
+  (function trail() {
+    var canvas = document.getElementById('trail');
+    var santa = document.querySelector('.santa-sky .santa');
+    if (!canvas || !santa || reduceMotion) return;
+    var ctx = canvas.getContext('2d');
+    var w = 0, h = 0, dpr = 1, sparks = [];
+    var last = 0, emitClock = 0;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawn(x, y) {
+      sparks.push({
+        x: x + (Math.random() - 0.5) * 26,
+        y: y + (Math.random() - 0.5) * 22,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: 0.15 + Math.random() * 0.75,
+        r: 1 + Math.random() * 2.6,
+        life: 0,
+        max: 46 + Math.random() * 34,
+        rot: Math.random() * Math.PI,
+        spin: (Math.random() - 0.5) * 0.12,
+        star: Math.random() < 0.45
+      });
+    }
+
+    function step(dt) {
+      for (var i = sparks.length - 1; i >= 0; i--) {
+        var s = sparks[i];
+        s.life += dt;
+        if (s.life >= s.max) { sparks.splice(i, 1); continue; }
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.rot += s.spin * dt;
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < sparks.length; i++) {
+        var s = sparks[i];
+        var t = s.life / s.max;
+        var a = (1 - t) * (0.55 + 0.45 * Math.sin(s.life * 0.4 + i));
+        if (a < 0) a = 0;
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.rot);
+        ctx.fillStyle = 'rgba(255,214,120,' + (a * 0.55).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(0, 0, s.r * (1 + (1 - t) * 1.8), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,246,214,' + a.toFixed(3) + ')';
+        if (s.star) {
+          var r1 = s.r * (1.2 - t * 0.5) * 2.2, r2 = r1 * 0.32;
+          ctx.beginPath();
+          for (var k = 0; k < 8; k++) {
+            var ang = (k / 8) * Math.PI * 2;
+            var rr = k % 2 ? r2 : r1;
+            ctx.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr);
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, s.r * (1.1 - t * 0.6), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    function frame(now) {
+      var elapsed = last ? Math.min(now - last, 100) : 16;
+      last = now;
+      var dt = elapsed / 16.67;
+      var rect = santa.getBoundingClientRect();
+      var op = parseFloat(window.getComputedStyle(santa).opacity || '0');
+      if (op > 0.05 && rect.width > 0) {
+        emitClock += elapsed;
+        while (emitClock > 18) {
+          emitClock -= 18;
+          var fx = rect.left + rect.width * (0.08 + Math.random() * 0.3);
+          var fy = rect.top + rect.height * (0.56 + Math.random() * 0.28);
+          if (fx > -40 && fx < w + 40) spawn(fx, fy);
+        }
+      }
+      step(dt);
+      draw();
+      requestAnimationFrame(frame);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    requestAnimationFrame(frame);
+  })();
+
+  // ---------------------------------------------------------------------
   // Photo gallery
   // ---------------------------------------------------------------------
   (function gallery() {
