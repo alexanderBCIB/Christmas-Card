@@ -852,6 +852,8 @@
 
         show(0);
         section.hidden = false;
+        var fallback = document.querySelector('.family');
+        if (fallback) fallback.hidden = true;
         start();
       })
       .catch(function () {
